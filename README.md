@@ -107,6 +107,27 @@ Boolean label:
 python validate_dataset.py
 ```
 
+## Evaluation
+
+`eval/evaluate.py` scores diff-classification predictions with micro- and
+macro-averaged precision, recall, and F1 over action items, the metrics reported
+in the paper. It uses only the Python standard library. Predictions are a JSONL
+file with one record per example or per prompt window:
+
+```json
+{"example_id": "paper_id::ai0", "predicted_diff_indices": [3, 17]}
+{"window_id": "paper_id::ai0::w0", "response": "{\"relevant_diff_indices\": [3]}"}
+```
+
+Window records may give either the raw model `response` (parsed like the
+`target` field) or `predicted_diff_indices`. Window predictions are restricted
+to the diffs shown in that window and combined per example. Examples with no
+predictions count as predicting no relevant diffs.
+
+```bash
+python eval/evaluate.py predictions.jsonl --split test --output metrics.json
+```
+
 ## Intended Use
 
 Metag is released for research on action-item extraction, scientific-document
