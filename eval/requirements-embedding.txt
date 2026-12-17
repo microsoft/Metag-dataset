@@ -1,0 +1,3 @@
+# Only needed for eval/embedding_classifier.py.
+torch>=2.2
+sentence-transformers>=3.0
