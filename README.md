@@ -128,6 +128,27 @@ predictions count as predicting no relevant diffs.
 python eval/evaluate.py predictions.jsonl --split test --output metrics.json
 ```
 
+### Lexical Baselines
+
+`eval/bm25.py` and `eval/tfidf.py` rank each action item's candidate diffs
+against the concatenated reviewer comment and author response, using each
+diff's old, new, and context text. The top-k diffs are predicted relevant, with
+k selected on validation micro-F1 and then applied to test.
+
+```bash
+pip install -r eval/requirements.txt
+python eval/bm25.py --output-dir results
+python eval/tfidf.py --output-dir results
+```
+
+`--output-dir` writes per-split predictions in the `evaluate.py` format and a
+metrics file containing the validation sweep.
+
+| Baseline | k | Val micro P / R / F1 | Test micro P / R / F1 | Test macro F1 |
+|---|---:|---:|---:|---:|
+| BM25 | 6 | 0.114 / 0.103 / 0.108 | 0.117 / 0.085 / 0.098 | 0.136 |
+| TF-IDF (unigram) | 6 | 0.098 / 0.088 / 0.093 | 0.114 / 0.083 / 0.096 | 0.127 |
+
 ## Intended Use
 
 Metag is released for research on action-item extraction, scientific-document

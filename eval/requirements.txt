@@ -1,0 +1,3 @@
+# Only needed for the lexical baselines; evaluate.py uses the standard library.
+rank-bm25>=0.2.2
+scikit-learn>=1.4
