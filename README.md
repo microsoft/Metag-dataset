@@ -149,6 +149,23 @@ metrics file containing the validation sweep.
 | BM25 | 6 | 0.114 / 0.103 / 0.108 | 0.117 / 0.085 / 0.098 | 0.136 |
 | TF-IDF (unigram) | 6 | 0.098 / 0.088 / 0.093 | 0.114 / 0.083 / 0.096 | 0.127 |
 
+### Embedding Baseline
+
+`eval/embedding_classifier.py` embeds action items and diffs independently with
+`all-MiniLM-L6-v2` and trains an MLP on `[a; d; a * d]` using the train split,
+10:1 negative sampling, and a weighted loss (positive weight 10). The epoch
+with the best validation micro-F1 is kept, and test is scored once. A run takes
+about 25 minutes on a 4-core CPU, mostly spent embedding 131K distinct texts.
+
+```bash
+pip install -r eval/requirements-embedding.txt
+python eval/embedding_classifier.py --output-dir results
+```
+
+| Baseline | Epoch | Val micro P / R / F1 | Test micro P / R / F1 | Test macro F1 |
+|---|---:|---:|---:|---:|
+| MiniLM + MLP (seed 42) | 16 | 0.024 / 0.451 / 0.045 | 0.034 / 0.445 / 0.063 | 0.056 |
+
 ## Intended Use
 
 Metag is released for research on action-item extraction, scientific-document
